@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC Vocabulary 100</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2);
+padding:20px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:20px;
+}
+
+.search{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-bottom:20px;
+font-size:16px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.word{
+font-size:20px;
+font-weight:bold;
+color:#333;
+}
+
+.pos{
+color:#777;
+margin-top:5px;
+}
+
+.korean{
+margin-top:8px;
+color:#555;
+display:none;
+}
+
+button{
+margin-top:10px;
+padding:6px 12px;
+border:none;
+border-radius:8px;
+background:#667eea;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#4f5bd5;
+}
+
+/* 모바일 최적화 */
+
+@media(max-width:500px){
+
+h1{
+font-size:24px;
+}
+
+.word{
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 TOEIC Vocabulary 100</h1>
+
+<input class="search" placeholder="단어 검색..." onkeyup="searchWord()">
+
+<div class="grid" id="wordGrid"></div>
+
+</div>
+
+<script>
+
+const words = [
+
+{word:"sweep",pos:"v.",kor:"쓸다, 청소하다"},
+{word:"rack",pos:"n.",kor:"선반"},
+{word:"stack",pos:"n.",kor:"더미, 무더기"},
+{word:"weigh",pos:"v.",kor:"무게를 재다"},
+{word:"kneel",pos:"v.",kor:"무릎을 꿇다"},
+{word:"ladder",pos:"n.",kor:"사다리"},
+{word:"purchase",pos:"v.",kor:"구입하다"},
+{word:"accept",pos:"v.",kor:"받아들이다"},
+{word:"additional",pos:"adj.",kor:"추가의"},
+{word:"benefit",pos:"n/v.",kor:"혜택, 이득"},
+{word:"approval",pos:"n.",kor:"승인"},
+{word:"assign",pos:"v.",kor:"부여하다"},
+{word:"architecture",pos:"n.",kor:"건축물"},
+{word:"residence",pos:"n.",kor:"거주지"},
+{word:"reassure",pos:"v.",kor:"안심시키다"},
+{word:"inspect",pos:"v.",kor:"시찰하다"},
+{word:"health care",pos:"phr.",kor:"건강 관리"},
+{word:"enlarge",pos:"v.",kor:"확대하다"},
+{word:"observe",pos:"v.",kor:"관찰하다"},
+{word:"artwork",pos:"n.",kor:"미술품"},
+{word:"mayor",pos:"n.",kor:"시장"},
+{word:"external",pos:"adj.",kor:"외부의"},
+{word:"celebrity",pos:"n.",kor:"유명 인사"},
+{word:"retirement",pos:"n.",kor:"은퇴"},
+{word:"impressive",pos:"adj.",kor:"인상적인"},
+{word:"appearance",pos:"n.",kor:"등장"},
+{word:"energy source",pos:"phr.",kor:"에너지원"},
+{word:"transaction",pos:"n.",kor:"거래"},
+{word:"exceed",pos:"v.",kor:"초과하다"},
+{word:"management",pos:"n.",kor:"경영진"},
+{word:"municipal",pos:"adj.",kor:"시의"},
+{word:"hire",pos:"v.",kor:"고용하다"},
+{word:"initiative",pos:"n.",kor:"계획"},
+{word:"acknowledge",pos:"v.",kor:"인정하다"},
+{word:"property",pos:"n.",kor:"재산"},
+{word:"encourage",pos:"v.",kor:"권장하다"},
+{word:"sturdy",pos:"adj.",kor:"튼튼한"},
+{word:"postpone",pos:"v.",kor:"연기하다"},
+{word:"suburb",pos:"n.",kor:"교외"},
+{word:"previous",pos:"adj.",kor:"이전의"},
+{word:"challenge",pos:"n.",kor:"도전"},
+{word:"expansion",pos:"n.",kor:"확장"},
+{word:"look forward to",pos:"phr.",kor:"~을 고대하다"},
+{word:"run out of",pos:"phr.",kor:"동나다"},
+{word:"traditional",pos:"adj.",kor:"전통의"},
+{word:"vendor",pos:"n.",kor:"행상인"},
+{word:"on time",pos:"phr.",kor:"정시에"},
+{word:"ceremony",pos:"n.",kor:"의식"},
+{word:"obtain",pos:"v.",kor:"얻다"},
+{word:"job posting",pos:"phr.",kor:"채용 공고"},
+{word:"commute",pos:"n/v.",kor:"통근"},
+{word:"oversee",pos:"v.",kor:"감독하다"},
+{word:"lasting",pos:"adj.",kor:"지속적인"},
+{word:"competition",pos:"n.",kor:"경쟁"},
+{word:"election",pos:"n.",kor:"선거"},
+{word:"significant",pos:"adj.",kor:"중요한"},
+{word:"safety",pos:"n.",kor:"안전"},
+{word:"solidly",pos:"adv.",kor:"확고하게"},
+{word:"satisfactory",pos:"adj.",kor:"만족스러운"},
+{word:"carpenter",pos:"n.",kor:"목수"},
+{word:"botanical garden",pos:"phr.",kor:"식물원"},
+{word:"dedicate",pos:"v.",kor:"바치다"},
+{word:"enterprise",pos:"n.",kor:"기업"},
+{word:"examine",pos:"v.",kor:"심사하다"},
+{word:"verify",pos:"v.",kor:"확인하다"},
+{word:"allowance",pos:"n.",kor:"수당"},
+{word:"forceful",pos:"adj.",kor:"강력한"},
+{word:"potentially",pos:"adv.",kor:"잠재적으로"},
+{word:"participate",pos:"v.",kor:"참여하다"},
+{word:"landscaper",pos:"n.",kor:"정원사"},
+{word:"encounter",pos:"v.",kor:"직면하다"},
+{word:"instructional",pos:"adj.",kor:"교육용의"},
+{word:"showcase",pos:"v.",kor:"전시하다"},
+{word:"restoration",pos:"n.",kor:"복원"},
+{word:"initiator",pos:"n.",kor:"개시인"},
+{word:"reliable",pos:"adj.",kor:"신뢰할 수 있는"},
+{word:"improvement",pos:"n.",kor:"개선"},
+{word:"warehouse",pos:"n.",kor:"창고"},
+{word:"recently",pos:"adv.",kor:"최근에"},
+{word:"unique",pos:"adj.",kor:"독특한"},
+{word:"flexible",pos:"adj.",kor:"유연한"},
+{word:"reroute",pos:"v.",kor:"다른 길로 보내다"},
+{word:"furniture",pos:"n.",kor:"가구"},
+{word:"retail",pos:"n.",kor:"소매"},
+{word:"adjust",pos:"v.",kor:"적응하다"},
+{word:"disposable",pos:"adj.",kor:"일회용의"},
+{word:"perceive",pos:"v.",kor:"인지하다"},
+{word:"portion",pos:"n.",kor:"부분"},
+{word:"rent",pos:"v.",kor:"임차하다"},
+{word:"transform",pos:"v.",kor:"변화시키다"},
+{word:"status",pos:"n.",kor:"상태"},
+{word:"compose",pos:"v.",kor:"구성하다"},
+{word:"unavailable",pos:"adj.",kor:"이용할 수 없는"},
+{word:"quarterly",pos:"adj.",kor:"분기별의"},
+{word:"durability",pos:"n.",kor:"내구성"},
+{word:"familiarize",pos:"v.",kor:"익숙하게 하다"},
+{word:"reimbursement",pos:"n.",kor:"환급"},
+{word:"sustainability",pos:"n.",kor:"지속 가능성"},
+{word:"editorial",pos:"adj.",kor:"편집의"},
+{word:"streamline",pos:"v.",kor:"간소화하다"}
+
+];
+
+function renderWords(list){
+
+const grid=document.getElementById("wordGrid");
+grid.innerHTML="";
+
+list.forEach(w=>{
+
+grid.innerHTML+=`
+<div class="card">
+
+<div class="word">${w.word}</div>
+<div class="pos">${w.pos}</div>
+<div class="korean">${w.kor}</div>
+
+<button onclick="toggleMeaning(this)">뜻 보기</button>
+
+</div>
+`;
+
+});
+
+}
+
+function toggleMeaning(btn){
+
+const kor=btn.parentElement.querySelector(".korean");
+
+if(kor.style.display==="block"){
+kor.style.display="none";
+btn.innerText="뜻 보기";
+}else{
+kor.style.display="block";
+btn.innerText="숨기기";
+}
+
+}
+
+function searchWord(){
+
+const keyword=document.querySelector(".search").value.toLowerCase();
+
+const filtered=words.filter(w=>w.word.toLowerCase().includes(keyword));
+
+renderWords(filtered);
+
+}
+
+renderWords(words);
+
+</script>
+
+</body>
+</html>
